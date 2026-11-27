@@ -126,7 +126,7 @@ All findings from [CODEX_MVP_COMPLETION_RETEST.md](../qa/CODEX_MVP_COMPLETION_RE
 
 ## Historical completion-plan preparation snapshot
 
-[Gemini completion brief](../GEMINI_MVP_COMPLETION_BRIEF.md) defines M01–M06: remaining reliability acceptance, explicit operator-pilot CI, Android build/integration, no-SMS preflight/runbook alignment, accessibility and human-pilot preparation. Source inspection found the operator browser suite excluded from default CI and the existing staging preflight restricted to carrier OTP. No app edits or test reruns were performed for this planning update. Prior verified recovery fixes stay closed; real-device, private-network, backup-custody and human checks remain unverified.
+[Gemini completion brief](../docs/archive/android-pilot-brief.md) defines M01–M06: remaining reliability acceptance, explicit operator-pilot CI, Android build/integration, no-SMS preflight/runbook alignment, accessibility and human-pilot preparation. Source inspection found the operator browser suite excluded from default CI and the existing staging preflight restricted to carrier OTP. No app edits or test reruns were performed for this planning update. Prior verified recovery fixes stay closed; real-device, private-network, backup-custody and human checks remain unverified.
 
 ## Next approved milestone — Android test APK
 

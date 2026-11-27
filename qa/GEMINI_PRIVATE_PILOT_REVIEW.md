@@ -126,7 +126,7 @@ Use the current accessibility checks plus the new activation/pending/operator fl
 
 Rehearse the corrected commands against synthetic data, including startup, moderator bootstrap, attestation methods, shutdown and local restore. Cross-check documentation against OpenAPI/schema, not a copied handoff. Keep the corrected `tailscale serve --https=443 http://127.0.0.1:8000`; use Serve, never Funnel. Review the real certificate, origin and access policy in the human rehearsal.
 
-Synchronize `GEMINI_HANDOFF.md`, `context/architecture.md`, `context/progress-tracker.md`, feature 001, `context/private-pilot-evidence.md`, `LAUNCH_READINESS.md` and relevant README sections. Currently some still describe operator admission as unimplemented/SMS-only. Replace ambiguous "all live gates open" with "mandatory release evidence remains incomplete" where that is the truth. Keep historical counts clearly dated; do not label a pass rate as code coverage.
+Synchronize `docs/pilot/engineering-status.md`, `context/architecture.md`, `context/progress-tracker.md`, feature 001, `context/private-pilot-evidence.md`, `LAUNCH_READINESS.md` and relevant README sections. Currently some still describe operator admission as unimplemented/SMS-only. Replace ambiguous "all live gates open" with "mandatory release evidence remains incomplete" where that is the truth. Keep historical counts clearly dated; do not label a pass rate as code coverage.
 
 ## Human/network evidence — cannot be signed off by Gemini alone
 

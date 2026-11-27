@@ -8,4 +8,4 @@ Preserve user-owned changes. The local Git repository is not yet committed or pu
 
 Ask about a missing choice if it materially affects cost, privacy, identity, public exposure or pilot scope. The founder has ruled out new paid services for this friend test. Do not buy anything, use a public tunnel, turn on production age bypasses, enable console OTP on a shared host, or claim a site is shareable without permission and a real access test.
 
-For non-trivial defects, document the reproduction and boundary first, add a failing regression, then fix narrowly. If a scratch issue file is used, remove or ignore it before committing. Keep `LAUNCH_READINESS.md`, `GEMINI_HANDOFF.md`, this context and the feature spec synchronized with observed results. Hand off unfinished external/human gates explicitly.
+For non-trivial defects, document the reproduction and boundary first, add a failing regression, then fix narrowly. If a scratch issue file is used, remove or ignore it before committing. Keep `LAUNCH_READINESS.md`, `docs/pilot/engineering-status.md`, this context and the feature spec synchronized with observed results. Hand off unfinished external/human gates explicitly.

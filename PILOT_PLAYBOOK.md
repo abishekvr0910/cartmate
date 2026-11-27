@@ -1,6 +1,6 @@
 # CartMate — Closed Silesia Friend Pilot Playbook
 
-**Scope update, 2026-10-12:** The initial real-world evaluation is a **supervised, two-adult friend test in Katowice (Silesia)** running on the founder's local computer over a secure private network (Tailscale Serve), using operator admission (`CMACT-...`) and witnessed 18+ attestation (`physical_identity_document` / `mdowod_qr`). Paid Render hosting and carrier SMS are paused. Read `GEMINI_HANDOFF.md`, `ops/PILOT_RUNBOOK_WINDOWS.md`, and feature spec 001 for engineering prerequisites.
+**Scope update, 2026-10-12:** The initial real-world evaluation is a **supervised, two-adult friend test in Katowice (Silesia)** running on the founder's local computer over a secure private network (Tailscale Serve), using operator admission (`CMACT-...`) and witnessed 18+ attestation (`physical_identity_document` / `mdowod_qr`). Paid Render hosting and carrier SMS are paused. Read `docs/pilot/engineering-status.md`, `ops/PILOT_RUNBOOK_WINDOWS.md`, and feature spec 001 for engineering prerequisites.
 
 **Status:** Rehearsal plan, not authorization to recruit or launch publicly. The release gates in [LAUNCH_READINESS.md](LAUNCH_READINESS.md) take precedence. Real participant outcomes remain blank until observed.
 

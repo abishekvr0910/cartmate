@@ -1,6 +1,6 @@
 # CartMate staging rehearsal (not a pilot deployment)
 
-**PARKED PAID PATH (2026-10-01):** The founder currently wants a zero-new-cost, private website friend test. Do not deploy this Render/carrier configuration for that test or use console OTP as a shortcut. The active handoff is [`../GEMINI_HANDOFF.md`](../GEMINI_HANDOFF.md); the no-cost access/auth work is not implemented.
+**PARKED PAID PATH (2026-10-01):** The founder currently wants a zero-new-cost, private website friend test. Do not deploy this Render/carrier configuration for that test or use console OTP as a shortcut. The active handoff is [`../GEMINI_HANDOFF.md`](../docs/pilot/engineering-status.md); the no-cost access/auth work is not implemented.
 
 **2026-09-30 hold:** no real age-assurance provider has been selected. A staging-only, operator-witnessed adult check exists but is off until its procedure is reviewed and explicitly enabled; production stays closed. Local automated suites have passed, but they do not substitute for a hosted Render/carrier/offsite rehearsal. Use `REHEARSAL_EVIDENCE.md` to record each real gate without secrets. The checkout's `backend/venv` lacks WebSocket support; use a clean install of pinned `backend/requirements.txt` or a verified WebSocket-capable interpreter for local realtime tests.
 

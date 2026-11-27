@@ -214,9 +214,9 @@
 
 ### RT-13 — Runbook, Architecture and Evidence Agreement (P1)
 - **Status:** PASS
-- **Command:** Cross-document verification across `context/architecture.md`, `context/feature-specs/001-zero-cost-private-web-pilot.md`, `context/private-pilot-evidence.md`, `ops/PILOT_RUNBOOK_WINDOWS.md`, `GEMINI_HANDOFF.md`, `LAUNCH_READINESS.md`.
+- **Command:** Cross-document verification across `context/architecture.md`, `context/feature-specs/001-zero-cost-private-web-pilot.md`, `context/private-pilot-evidence.md`, `ops/PILOT_RUNBOOK_WINDOWS.md`, `docs/pilot/engineering-status.md`, `LAUNCH_READINESS.md`.
 - **Observed:** All documentation synchronized with observed evidence: operator admission (`operator_in_person`), single-use recovery token (`CMREC-...`), transactional rollback, socket isolation on recovery, physical verification method (`physical_identity_document`), and truthful test counts (156 backend, 14 operator browser, 2 probes exit 0, H-01..H-06 NOT RUN).
-- **Evidence Location:** `context/architecture.md`, `context/feature-specs/001-zero-cost-private-web-pilot.md`, `context/private-pilot-evidence.md`, `GEMINI_HANDOFF.md`, `LAUNCH_READINESS.md`
+- **Evidence Location:** `context/architecture.md`, `context/feature-specs/001-zero-cost-private-web-pilot.md`, `context/private-pilot-evidence.md`, `docs/pilot/engineering-status.md`, `LAUNCH_READINESS.md`
 
 ### RT-14 — Recovery Revoked Socket Disconnect and Frame Isolation (P0 Regression)
 - **Status:** PASS

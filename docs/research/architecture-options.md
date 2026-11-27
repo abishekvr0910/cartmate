@@ -1,6 +1,4 @@
-# OPEN-SOURCE ARCHITECTURE DECONSTRUCTION & ORCHESTRATION BLUEPRINT
-**Target Consumer:** Codex / Engineering Agents  
-**Context Root:** `S:\APPs\cartmate` & `S:\APPs`  
+# Architecture options for CartMate
 **Purpose:** Idea catalog for CartMate and two separate products. Examples require source verification, license review, adaptation and tests before implementation.
 
 **Review correction (2026-10-13):** This is an idea catalog, not verified source extraction or ready-to-copy implementation. Check each upstream license and exact behavior before using code. The current CartMate pilot should retain its existing money, moderation, maps, and meetup rules unless a failing case justifies a focused change. Synapse's current repository is AGPL-3.0/commercial, not Apache-2.0; LibreBooking documents MySQL/MariaDB, so the PostgreSQL exclusion SQL below is an independent design proposal rather than a LibreBooking implementation. [Synapse source](https://github.com/element-hq/synapse), [LibreBooking source](https://github.com/LibreBooking/librebooking).
@@ -332,8 +330,8 @@ sequenceDiagram
 1. **Audit `backend/models.py` & `backend/main.py` against Spliit Pattern:**
    * Confirm that all `total_price_pln`, `host_owes_pln`, and `companion_owes_pln` use `Decimal` with `ROUND_HALF_UP` and enforce whole-grosz quantizing.
 2. **Elevate Silesia Venue Selection using Overpass (`scraper.py` pattern from LeadPulse):**
-   * Replace the hardcoded list in [`silesiaVenues.ts`](file:///S:/APPs/cartmate/frontend/src/data/silesiaVenues.ts) with an automated caching route `GET /api/geo/katowice-spots` driven by cached Overpass queries.
+   * Replace the hardcoded list in [`silesiaVenues.ts`](../../frontend/src/data/silesiaVenues.ts) with an automated caching route `GET /api/geo/katowice-spots` driven by cached Overpass queries.
 3. **Harmonize Moderation Cascades with Discourse Model:**
-   * Ensure any `ban` or `suspend` action in [`storage.py`](file:///S:/APPs/cartmate/backend/storage.py) immediately triggers active WebSocket connection drops in [`websocket_manager.py`](file:///S:/APPs/cartmate/backend/websocket_manager.py).
+   * Ensure any `ban` or `suspend` action in [`storage.py`](../../backend/storage.py) immediately triggers active WebSocket connection drops in [`websocket_manager.py`](../../backend/websocket_manager.py).
 4. **Apply Booking Holds to India Service Booking:**
    * If the separate India Service Booking product adopts PostgreSQL, assess a native `btree_gist` exclusion constraint and temporary hold TTL as independent design choices. Neither is verified here as copied from LibreBooking or Cal.diy.

@@ -2,7 +2,7 @@
 **Target Market:** Silesia Metropolitan Area (GZM — Katowice, Gliwice, Chorzów), Poland  
 **Core Thesis:** Platonic adult connection through a voice-first 1:1 chemistry filter and structured 3–5 person micro-pods anchored at verified public third places.  
 **Document Status:** Ratified Strategic Assessment  
-**Reference Commit:** [`1062091`](file:///C:/Users/user/cartmate/docs/scope/scope.md)
+**Reference Commit:** [`1062091`](scope/scope.md)
 
 ---
 
@@ -196,10 +196,10 @@ pie title Long-Term Monetization Breakdown
 - **Static Analysis & Build:** Frontend passes `oxlint` with 0 warnings; Vite build bundles clean lazy chunks (`PodFeed: 24.71 kB`, `VoiceCallHUD: 26.13 kB`).
 - **Security & Origin Probes:** `qa/codex_mr02_destination_probe.cjs` confirms zero bearer token leakage across all 10 Pod and Voice client API helpers on unapproved native origins.
 
-### 8.2 Blocking Phase 4 Audit Closure Tasks (Governed by [`Spec 0013`](file:///C:/Users/user/cartmate/docs/specs/0013-final-audit-closure.md))
-1. **Feature 11 (`GA`):** Atomic Python migration runner [`m0013_voice_calls_strict_rebuild.py`](file:///C:/Users/user/cartmate/backend/migrations/m0011_micro_pods.py) to safely rebuild existing non-STRICT `v12` voice tables without data loss, plus lifespan-scoped hard startup refusal on missing/default `CARTMATE_TURN_SECRET` in production.
+### 8.2 Blocking Phase 4 Audit Closure Tasks (Governed by [`Spec 0013`](specs/0013-final-audit-closure.md))
+1. **Feature 11 (`GA`):** Atomic Python migration runner [`m0013_voice_calls_strict_rebuild.py`](../backend/migrations/m0011_micro_pods.py) to safely rebuild existing non-STRICT `v12` voice tables without data loss, plus lifespan-scoped hard startup refusal on missing/default `CARTMATE_TURN_SECRET` in production.
 2. **Feature 12 (`Beta`):** Full 4-language localization (`PL`, `EN`, `UK`, `RU`) eliminating all remaining hardcoded Polish text in `PodFeed.tsx`, `VoiceCallHUD.tsx`, and `SafetyHub.tsx`.
-3. **Feature 13 (`GA`):** Dedicated multi-user Playwright suite ([`qa/tests/pods-and-voice.spec.ts`](file:///C:/Users/user/cartmate/qa/tests/)) verifying two-user live quorum unlock, real-time drawer chat delivery, and WebRTC fake-media voice calls with rating submissions, plus root-level `pytest` environment isolation.
+3. **Feature 13 (`GA`):** Dedicated multi-user Playwright suite ([`qa/tests/pods-and-voice.spec.ts`](../qa/tests)) verifying two-user live quorum unlock, real-time drawer chat delivery, and WebRTC fake-media voice calls with rating submissions, plus root-level `pytest` environment isolation.
 
 ---
 

@@ -1,6 +1,6 @@
 # Render staging rehearsal (not a pilot invitation)
 
-**PARKED (2026-10-01):** The founder does not approve paying for Render or an SMS provider for the current friend test. Keep this Blueprint as a later staging reference, not the active next step. Follow [`../GEMINI_HANDOFF.md`](../GEMINI_HANDOFF.md) for the no-cost website-first plan.
+**PARKED (2026-10-01):** The founder does not approve paying for Render or an SMS provider for the current friend test. Keep this Blueprint as a later staging reference, not the active next step. Follow [`../GEMINI_HANDOFF.md`](../docs/pilot/engineering-status.md) for the no-cost website-first plan.
 
 **Do not deploy until a carrier provider is chosen and verified.** The Blueprint now prompts for `OTP_PROVIDER` rather than choosing SMSAPI. SMSAPI's [current FAQ](https://www.smsapi.pl/kontakt) says private individuals cannot use its service. The existing Twilio adapter is a candidate, but its paid-account, sender and Polish delivery path still require a real test. Never set `OTP_PROVIDER=console` on this host.
 

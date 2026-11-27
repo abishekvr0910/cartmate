@@ -1,6 +1,6 @@
-# CartMate — Comprehensive Engineering & Architecture Handoff
+# CartMate pilot engineering status
 
-**Update (2026-11-15, pilot-readiness hardening — branch `fix/pilot-readiness-hardening`; check `git log` and the pull request before assuming it is merged):** The matrix below is the 2026-11-13 state from another machine. On the founder's laptop the following was added and verified; see [the progress tracker](context/progress-tracker.md) for evidence.
+**Pilot readiness, November 15, 2026.** The matrix below records the November 13 environment. Subsequent checks are recorded in the [progress tracker](../../context/progress-tracker.md).
 - Root pytest is now **254 passed**; the development browser suite is **50 passed** (was 49 passed / 1 failed, which is what made hosted CI red at `1402870`).
 - `qa/tests/safety-and-sos.spec.ts` asserts the voice screen heading rather than the cooldown-dependent connect label.
 - `.github/workflows/ci.yml` runs later steps after an earlier failure once dependencies are installed. Hosted CI passed on pull request #1 (all 22 steps, including the Docker build and smoke test); the run-after-failure path itself has not been observed because nothing failed.
@@ -64,9 +64,9 @@ Total Automated Matrix: 276 automated tests passed + 9 security probes exit 0
 ### A. Test Suite Database Isolation (Triple Guard)
 - **Problem:** `storage.py` previously evaluated `DEFAULT_DB_PATH = os.path.join(os.path.dirname(__file__), "cartmate.db")` at module load time. Running `pytest` without explicitly setting `CARTMATE_DATABASE_PATH` persisted test users, sessions, and reports directly into `backend/cartmate.db`.
 - **Solution:**
-  1. [conftest.py](file:///C:/Users/user/cartmate/conftest.py) (root): Automatically forces an ephemeral temp directory and unique test database before test discovery.
-  2. [backend/conftest.py](file:///C:/Users/user/cartmate/backend/conftest.py#L8-L19): Enforces the same isolation when pytest is invoked directly inside `backend/`.
-  3. [backend/storage.py](file:///C:/Users/user/cartmate/backend/storage.py#L19-L26): Actively checks `sys.modules` for `"pytest"` or `PYTEST_CURRENT_TEST` and refuses to fall back to `DEFAULT_DB_PATH`.
+  1. [conftest.py](../../conftest.py) (root): Automatically forces an ephemeral temp directory and unique test database before test discovery.
+  2. [backend/conftest.py](../../backend/conftest.py#L8-L19): Enforces the same isolation when pytest is invoked directly inside `backend/`.
+  3. [backend/storage.py](../../backend/storage.py#L19-L26): Actively checks `sys.modules` for `"pytest"` or `PYTEST_CURRENT_TEST` and refuses to fall back to `DEFAULT_DB_PATH`.
   4. Restored `backend/cartmate.db` to a pristine, unseeded baseline (15 migrations, 0 users, 9 third places, 4 activity templates).
   5. **Verified:** SHA-256 `4C6E08033FFF4BD6C819452E86EE621EBCDCEB3ABAA5148FB8229C9405CC840D` remained identical with **0 byte drift** across full 250-test pytest execution.
 
@@ -86,12 +86,12 @@ Total Automated Matrix: 276 automated tests passed + 9 security probes exit 0
 
 ## 3. Handy & FlowPilot Audio Architecture Dissection & Adaptations
 
-See detailed companion document: [docs/HANDY_AND_FLOWPILOT_AUDIO_ANALYSIS.md](file:///C:/Users/user/cartmate/docs/HANDY_AND_FLOWPILOT_AUDIO_ANALYSIS.md).
+See detailed companion document: [docs/HANDY_AND_FLOWPILOT_AUDIO_ANALYSIS.md](../HANDY_AND_FLOWPILOT_AUDIO_ANALYSIS.md).
 
-We dissected the architecture and resolved issues of **Handy** ([cjpais/handy](https://github.com/cjpais/handy)) and cross-referenced them with **FlowPilot** ([flowpilot](file:///D:/Software%20by%20Abi/flowpilot)):
+We dissected the architecture and resolved issues of **Handy** ([cjpais/handy](https://github.com/cjpais/handy)) and cross-referenced them with **FlowPilot** ([flowpilot](https://github.com/abishekvr0910/flowpilot)):
 
 1. **Digital Silence & Hardware Mute Detection (Handy #2486 vs FlowPilot Energy VAD):**
-   - Added `isMicSilent` tracking in [VoiceCallHUD.tsx](file:///C:/Users/user/cartmate/frontend/src/components/VoiceCallHUD.tsx). If frequency power is `< 10` for > 90 frames (~1.5s) while unmuted, a live accessible alert banner (`role="alert"`) notifies the user.
+   - Added `isMicSilent` tracking in [VoiceCallHUD.tsx](../../frontend/src/components/VoiceCallHUD.tsx). If frequency power is `< 10` for > 90 frames (~1.5s) while unmuted, a live accessible alert banner (`role="alert"`) notifies the user.
 2. **Bluetooth / AirPods Profile Switching (Handy #2472, #2387 vs FlowPilot Feature 28):**
    - Separated speakerphone output switching (`setSinkId`) from the microphone input stream (`localStreamRef.current`), preventing Bluetooth SCO/HFP profile re-negotiation stalls during call output toggles.
 3. **Monotonic Session Guards (Handy #2097 vs FlowPilot Hardware Timestamps):**
@@ -126,7 +126,7 @@ We dissected the architecture and resolved issues of **Handy** ([cjpais/handy](h
 ## 5. Next Steps for Incoming Agent / Operator
 
 1. **When AWS Account Hold Clears:**
-   - Provision Ubuntu 24.04 `t3.medium` in `eu-central-1` per [ops/EC2_STAGING_RUNBOOK.md](file:///C:/Users/user/cartmate/ops/EC2_STAGING_RUNBOOK.md).
+   - Provision Ubuntu 24.04 `t3.medium` in `eu-central-1` per [ops/EC2_STAGING_RUNBOOK.md](../../ops/EC2_STAGING_RUNBOOK.md).
    - Allocate Elastic IP and bind domain DNS A record.
    - Clone repo, configure `.env`, and execute `docker compose up -d --build`.
 2. **Bootstrap Operator Accounts:**

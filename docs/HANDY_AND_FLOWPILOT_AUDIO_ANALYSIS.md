@@ -1,6 +1,6 @@
 # Handy & FlowPilot Audio Architecture Dissection & Issue Tracking
 
-This document records the architectural dissection of **Handy** ([cjpais/handy](https://github.com/cjpais/handy)), cross-references it with the native Windows voice pipeline in **FlowPilot** ([flowpilot](file:///D:/Software%20by%20Abi/flowpilot)), and details the concrete hardening patterns adapted into **CartMate** ([CartMate](file:///C:/Users/user/cartmate)).
+This document records the architectural dissection of **Handy** ([cjpais/handy](https://github.com/cjpais/handy)), cross-references it with the native Windows voice pipeline in **FlowPilot** ([flowpilot](https://github.com/abishekvr0910/flowpilot)), and details the concrete hardening patterns adapted into **CartMate** (CartMate).
 
 ---
 
@@ -24,7 +24,7 @@ This document records the architectural dissection of **Handy** ([cjpais/handy](
 - **Handy Issue (#2486):** *"fix: say so when the microphone sends only silence"*. When hardware mute switches or OS microphone permissions cut off audio, `getUserMedia()` / `cpal` streams uninterrupted streams of pure zeros (`0.0`). The system showed an active recording state with a flat visualizer, leaving users confused whether the model was frozen.
 - **FlowPilot Solution:** In `engine/audio_capture.py` and `engine/vad.py`, FlowPilot monitors RMS energy over a sliding window alongside Silero VAD. If frames remain below 0.001 RMS while unmuted, the state machine flags `AudioInputSilence`.
 - **CartMate Adaptation & Test:**
-  - In [VoiceCallHUD.tsx](file:///C:/Users/user/cartmate/frontend/src/components/VoiceCallHUD.tsx), added `isMicSilent` tracking: if total FFT frequency power across all 9 bins is `< 10` for > 90 consecutive animation frames (~1.5 seconds) while unmuted, a live accessible alert badge (`role="alert"`) displays `vcopy.micSilentWarning`.
+  - In [VoiceCallHUD.tsx](../frontend/src/components/VoiceCallHUD.tsx), added `isMicSilent` tracking: if total FFT frequency power across all 9 bins is `< 10` for > 90 consecutive animation frames (~1.5 seconds) while unmuted, a live accessible alert badge (`role="alert"`) displays `vcopy.micSilentWarning`.
   - **Individual Test Verification:** Verified in Playwright E2E suite (`qa/tests/pods-and-voice.spec.ts`) that the alert badge renders programmatically across all 4 supported locales (`pl`, `en`, `uk`, `ru`).
 
 ---
@@ -34,10 +34,10 @@ This document records the architectural dissection of **Handy** ([cjpais/handy](
   - #2472: *"[BUG] AirPods mic goes silent a few seconds into a recording (macOS)"*.
   - #2387: *"[BUG] Linux: Bluetooth headset mic stalls or records silence when WirePlumber switches A2DP -> HFP on stream open"*.
   - When output audio plays while an input stream opens, Bluetooth headsets negotiate bidirectional SCO/HFP profiles, causing audio stalls or complete microphone dropouts.
-- **FlowPilot Solution:** Feature 28 ([0002-persistent-audio-input-identity.md](file:///D:/Software%20by%20Abi/flowpilot/docs/specs/0002-persistent-audio-input-identity.md)) uses Windows `CfgMgr32` and registry devnodes to disambiguate endpoints across host APIs (WASAPI vs DirectSound) and defers recorder switching during active speech frames to prevent device negotiation stalls.
+- **FlowPilot Solution:** Feature 28 ([0002-persistent-audio-input-identity.md](https://github.com/abishekvr0910/flowpilot/blob/master/docs/specs/0002-persistent-audio-input-identity.md)) uses Windows `CfgMgr32` and registry devnodes to disambiguate endpoints across host APIs (WASAPI vs DirectSound) and defers recorder switching during active speech frames to prevent device negotiation stalls.
 - **CartMate Adaptation & Test:**
   - In `VoiceCallHUD.tsx`, `toggleSpeakerphone` isolates output routing via HTMLMediaElement `setSinkId()` without touching or recreating `localStreamRef.current`. By never re-requesting `getUserMedia` during an output switch, Bluetooth input audio remains locked and uninterrupted.
-  - **Individual Test Verification:** Exercised in [pods-and-voice.spec.ts](file:///C:/Users/user/cartmate/qa/tests/pods-and-voice.spec.ts#L190-L200) across Desktop Chromium and Mobile Chrome emulation.
+  - **Individual Test Verification:** Exercised in [pods-and-voice.spec.ts](../qa/tests/pods-and-voice.spec.ts#L190-L200) across Desktop Chromium and Mobile Chrome emulation.
 
 ---
 

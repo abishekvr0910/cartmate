@@ -40,4 +40,4 @@ Use `ops/cartmate_backup.py` to make a verified online snapshot, copy it to a fo
 
 ## Required outputs
 
-For each slice: affected files, test/rehearsal commands and outcomes, security/privacy diff review, updated `context/progress-tracker.md`, `GEMINI_HANDOFF.md`, `LAUNCH_READINESS.md`, `README.md`, and unresolved founder inputs. Never claim completion based solely on code compilation or local automated tests.
+For each slice: affected files, test/rehearsal commands and outcomes, security/privacy diff review, updated `context/progress-tracker.md`, `docs/pilot/engineering-status.md`, `LAUNCH_READINESS.md`, `README.md`, and unresolved founder inputs. Never claim completion based solely on code compilation or local automated tests.
