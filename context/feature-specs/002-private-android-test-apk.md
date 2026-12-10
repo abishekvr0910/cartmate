@@ -2,7 +2,7 @@
 
 **Hosting update (2026-10-13):** The founder chose a paid EC2 staging host for this closed pilot. [The EC2 runbook](../../ops/EC2_STAGING_RUNBOOK.md) supersedes historical zero-cost/local-private-network delivery assumptions below, but not the adult, safety, HTTPS, APK-origin, backup, or physical-device gates. A new domain-bound APK must be built only after the EC2 HTTPS origin works. No EC2 or device result is yet verified.
 
-**Current acceptance (2026-10-13):** [Original MR2-01/02 and MR3-01 failures closed](../../qa/CODEX_MR2_VERIFICATION.md). Native source-level routing and web fail-closed behavior are verified.
+**Current acceptance (2026-10-13):** Original MR2-01/02 and MR3-01 failures closed. Native source-level routing and web fail-closed behavior are verified.
 **Artifact built and verified:** Private debug APK compiled successfully via `./gradlew assembleDebug` using Java 21 (`C:\Program Files\Android\openjdk\jdk-21.0.8`) and Android SDK 36 (`C:\Program Files (x86)\Android\android-sdk`).
 * Artifact: `frontend/android/app/build/outputs/apk/debug/app-debug.apk` (4,849,815 bytes)
 * SHA-256: `532060129448B71897FAF56F9DA57D399CC3362D32F00C22F444542C6AA25D82`
