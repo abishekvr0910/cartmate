@@ -1,14 +1,14 @@
 # Private Android pilot brief, October 2026
 
-**Current handback authority:** [Codex MR retest](../../qa/CODEX_MVP_COMPLETION_RETEST.md). The reproduced chat/preflight defects close; MR-02 remains a P1 destination-policy failure, with bounded MR-05 and runbook/documentation corrections. Follow that narrowed assignment; previous all-complete claims are not independent approval. No APK or human/device acceptance.
+**Current handback authority:** Codex MR retest. The reproduced chat/preflight defects close; MR-02 remains a P1 destination-policy failure, with bounded MR-05 and runbook/documentation corrections. Follow that narrowed assignment; previous all-complete claims are not independent approval. No APK or human/device acceptance.
 
-Date: 2026-10-12. **Status: independent retest completed; M01/M03/M04/M05 remain partial.** Follow [MR-01–MR-06](../../qa/CODEX_MVP_COMPLETION_REVIEW.md) before claiming completion. Fresh existing suites pass, but three new probes reproduce engineering defects. Hardware/network/human checks remain NOT RUN. The inventory below records the original planning snapshot; native scaffold and CI additions now exist, but are not full acceptance.
+Date: 2026-10-12. **Status: independent retest completed; M01/M03/M04/M05 remain partial.** Follow MR-01–MR-06 before claiming completion. Fresh existing suites pass, but three new probes reproduce engineering defects. Hardware/network/human checks remain NOT RUN. The inventory below records the original planning snapshot; native scaffold and CI additions now exist, but are not full acceptance.
 
 ## Objective and boundaries
 
 Finish the engineering necessary for an installable, connected Android test build of the existing CartMate app, then hand back for independent Codex verification. Android first, iPhone later. Target is the private, supervised two-adult Silesia test, not Facebook feature parity, national launch or a public app-store release.
 
-Read `AGENTS.md` and its required context, [feature 001](../../context/feature-specs/001-zero-cost-private-web-pilot.md), [feature 002](../../context/feature-specs/002-private-android-test-apk.md), and the **latest section** of [Codex retest](../../qa/CODEX_PRIVATE_PILOT_RETEST.md). This brief organizes those requirements and newly inspected CI/operations gaps; it does not erase safety gates or authorize external publication.
+Read `AGENTS.md` and its required context, [feature 001](../../context/feature-specs/001-zero-cost-private-web-pilot.md), [feature 002](../../context/feature-specs/002-private-android-test-apk.md), and the **latest section** of Codex retest. This brief organizes those requirements and newly inspected CI/operations gaps; it does not erase safety gates or authorize external publication.
 
 Gemini is the single writer for the implementation/harness/CI work below. Codex reviews the completed handback. Do not run overlapping writers in the shared checkout. Preserve user changes and `CODEX_WORK_DIRECTORY.md`. Never use `backend/cartmate.db` or `ops/pilot_live.db` for automation. No paid services, public tunnels, real SMS, automatic emergency calls, ID uploads, scraped users or employer/dormitory rosters. No new AI-driven safety decisions or engagement mechanics.
 

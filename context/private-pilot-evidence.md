@@ -1,6 +1,6 @@
 # Private two-person website pilot evidence
 
-**Current independent evidence (2026-10-13):** [Codex verification](../qa/CODEX_MR2_VERIFICATION.md) passed 158 backend/DR, 12 preflight, 16 operator browser cases, eight existing probes and build/lint. Fresh offline dependency-install/RT-17 rehearsal passes. Original MR2-01/02 failures closed in the tested runtime; **MR3-01 P3** parser-unavailable fallback cleanup remains. No APK or human approval. Existing DB start/end hash matches the latest handback and remains unchanged this retest; earlier differences remain unexplained, not a finding of corruption.
+**Current independent evidence (2026-10-13):** Codex verification passed 158 backend/DR, 12 preflight, 16 operator browser cases, eight existing probes and build/lint. Fresh offline dependency-install/RT-17 rehearsal passes. Original MR2-01/02 failures closed in the tested runtime; **MR3-01 P3** parser-unavailable fallback cleanup remains. No APK or human approval. Existing DB start/end hash matches the latest handback and remains unchanged this retest; earlier differences remain unexplained, not a finding of corruption.
 
 Status: **Independent retest complete with one low-priority hardening follow-up; human and physical-network gates unverified; no real-user link approved.** See [results matrix](../qa/PRIVATE_PILOT_REVIEW_RESULTS.md). Record only redacted facts. Do not include names, phone numbers, email addresses, document details, secrets, invitation codes, session tokens, location trails or screenshots of ID documents.
 
